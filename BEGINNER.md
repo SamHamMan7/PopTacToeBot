@@ -50,9 +50,41 @@ negative result also excludes a forced win with those draws.
 ## Reproduction checks
 
 The seeded transition test compared 294,384 transitions with GameState.
-The search returned zero winning classes at 7, 9 and 11 turns. The independent
+The search returned zero winning classes at 7, 9, 11 and 13 turns. The independent
 reference replay accepted the ten nine-turn streams (2,222,546 bytes total).
 A truncated first stream was rejected. Visits count move evaluations,
 including immediate probes, not distinct positions. Thread scheduling can
 change cache reuse. No result here establishes a draw or a Red win.
 The Lean development for the Torus release does not cover these experiments.
+
+## Thirteen-turn results, 27 December 2026
+
+All ten classes returned false for a forced Blue win. Each original run
+used the search from 000841bb08ea8971e5eaf65dccc333f90e88aa61.
+The edge and interior runs were separate. The indexed filter in 4befcc7
+was cross-checked on all six interior classes. Both searches share the
+move implementation. These are search results without a Lean replay.
+
+| Opening index | Original move evaluations | Indexed move evaluations |
+| --- | ---: | ---: |
+| 0 | 9717493806 | |
+| 1 | 11731547029 | |
+| 2 | 6556493903 | |
+| 3 | 6352667241 | |
+| 9 | 33910267562 | 7417848766 |
+| 10 | 40949499436 | 9048527976 |
+| 11 | 23643464955 | 5226935867 |
+| 18 | 34422649341 | 7633184903 |
+| 19 | 38795371478 | 8654944137 |
+| 27 | 18322726351 | 4012333838 |
+
+A final line uses either two existing checkers and the new target, or
+three existing checkers. For each possible final line and target, each
+old checker either stayed on its square or was pushed there from its
+unique inward neighbor. The index takes the union over these cases,
+ignoring blockers until simulation. Its filter missed no lines in
+3,797,850 sampled placements on nonterminal boards.
+
+Run ./beginner 13 27 for just the central class. A depth of 15 is also
+supported but no complete result is claimed there. The first unresolved
+turn is 14 because Red can push Blue into a line.
